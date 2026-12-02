@@ -1,5 +1,79 @@
 import type { ReportFilters, ReportKey } from "@/entities/reports/model/types";
 
+export interface AssistantMessage {
+	role: "user" | "assistant";
+	content: string;
+}
+
+export interface AssistantActionResult {
+	message: string;
+	links: Array<{ label: string; href: string }>;
+}
+
+export interface AssistantPreparedAction {
+	actionId: string;
+	type: "project.create" | "project.create_tasks" | "task.set_estimate" | "timer.start" | "timer.stop";
+	status: "prepared" | "executed" | "cancelled" | "expired";
+	summary: string;
+	fields: Array<{ label: string; value: string }>;
+	expiresAt: string;
+	result?: AssistantActionResult | null;
+	readOnly?: boolean;
+}
+
+export interface AssistantUsage {
+	requestsLimit?: number;
+	requestsRemaining?: number;
+	requestsReset?: string;
+	tokensLimit?: number;
+	tokensRemaining?: number;
+	tokensReset?: string;
+	updatedAt?: string;
+}
+
+export interface AssistantUsageResponse {
+	usage: AssistantUsage | null;
+}
+
+export interface AssistantTranscriptionResponse {
+	text: string;
+	needsReview?: boolean;
+	reviewReason?: string;
+	model?: string;
+	language?: string;
+}
+
+export interface AssistantChatResponse {
+	message: string;
+	conversationId?: string;
+	actions?: AssistantPreparedAction[];
+	usage?: AssistantUsage | null;
+}
+
+export interface AssistantActionResponse {
+	action: AssistantPreparedAction;
+}
+
+export interface AssistantConversationSummary {
+	id: string;
+	title: string;
+	updatedAt: string | null;
+}
+
+export interface AssistantConversationMessage extends AssistantMessage {
+	actions?: AssistantPreparedAction[];
+	actionIds?: string[];
+	receiptOnly?: boolean;
+}
+
+export interface AssistantConversationMessageInput extends AssistantMessage {
+	actionIds?: string[];
+}
+
+export interface AssistantConversationDetail extends AssistantConversationSummary {
+	messages: AssistantConversationMessage[];
+}
+
 export type AgentAction = "project.create_tasks" | "project.start_timer" | "reports.get";
 
 export interface AgentCreateTasksPayload {

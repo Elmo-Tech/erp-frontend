@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { Sidebar as AppSidebar } from "./AppSidebar";
 import { useSidebarStore } from "../model/sidebar.store";
 import { cn } from "@/shared/lib/utils";
@@ -16,6 +17,7 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ children, allowedRoles, requiredPermission }: DashboardLayoutProps) {
 	const { isCollapsed } = useSidebarStore();
+	const isAssistantPage = usePathname() === "/dashboard/assistant";
 
 	return (
 		<ProtectedDashboardRoute allowedRoles={allowedRoles} requiredPermission={requiredPermission}>
@@ -31,7 +33,10 @@ export function DashboardLayout({ children, allowedRoles, requiredPermission }: 
 					)}
 				>
 					<DashboardNavbar />
-					<main id="main-content" className="mx-auto w-full max-w-(--content-max) flex-1 px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-7">
+					<main id="main-content" className={cn(
+						"mx-auto w-full min-w-0 flex-1",
+						isAssistantPage ? "max-w-none p-2 sm:p-3" : "max-w-(--content-max) px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-7",
+					)}>
 						{children}
 					</main>
 				</div>

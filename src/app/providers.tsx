@@ -40,7 +40,7 @@ export function Providers({ children }: ProvidersProps) {
 					closeButton
 					duration={4000}
 				/>
-				<ReactQueryDevtools initialIsOpen={false} />
+				<ReactQueryDevtools initialIsOpen={false} buttonPosition="top-left" />
 			</QueryClientProvider>
 		</ThemeProvider>
 	);

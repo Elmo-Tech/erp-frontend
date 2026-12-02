@@ -28,7 +28,8 @@ const nextConfig: NextConfig = {
 					},
 					{
 						key: "Permissions-Policy",
-						value: "camera=(), microphone=(), geolocation=()",
+						// Dictation in the assistant needs same-origin microphone access.
+						value: "camera=(), microphone=(self), geolocation=()",
 					},
 				],
 			},
